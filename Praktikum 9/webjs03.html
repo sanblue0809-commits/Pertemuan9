@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Belajar JS</title>
+    <script>
+        let buahs = ["mangga", "apel", "pisang"];
+        buahs.push("jeruk");
+
+        console.log("Buah index 1: " + buahs[1]);
+
+        for (let i = 0; i < buahs.length; i++) {
+            console.log("Buah index ke-" + i + " adalah " + buahs[i]);
+        }
+
+        function isidata() {
+            let selectbuah = document.getElementById("buah");
+
+            for (let i = 0; i < buahs.length; i++) {
+                let optionbaru = document.createElement("option");
+                optionbaru.value = buahs[i];
+                optionbaru.innerHTML = buahs[i];
+                selectbuah.appendChild(optionbaru);
+            }
+        }
+
+        function pilih() {
+            let selectbuah = document.getElementById("buah");
+            let buahterpilih = selectbuah.options[selectbuah.selectedIndex].value;
+            alert("Buah yang dipilih adalah: " + buahterpilih);
+        }
+    </script>
+</head>
+
+<body onload="isidata()">
+<form>
+    Pilih buah favorit Anda:
+    <select id="buah" onchange="pilih()">
+        <option value="Durian">Durian</option>
+    </select>
+</form>
+</body>
+</html>

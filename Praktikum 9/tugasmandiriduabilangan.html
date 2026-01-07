@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjumlahan Dua Bilangan</title>
+
+    <script>
+        function hitungJumlah() {
+            let bil1 = parseFloat(document.getElementById("bil1").value) || 0;
+            let bil2 = parseFloat(document.getElementById("bil2").value) || 0;
+
+            let jumlah = bil1 + bil2;
+
+            document.getElementById("hasil").value = jumlah;
+        }
+    </script>
+</head>
+<body>
+    <h2>Penjumlahan Dua Bilangan</h2>
+
+    <label>Bilangan 1:</label>
+    <input type="number" id="bil1" onchange="hitungJumlah()"><br><br>
+    <label>Bilangan 2:</label>
+    <input type="number" id="bil2" onchange="hitungJumlah()"><br><br>
+
+    <label>Hasil:</label>
+    <input type="text" id="hasil" readonly>
+
+</body>
+</html>

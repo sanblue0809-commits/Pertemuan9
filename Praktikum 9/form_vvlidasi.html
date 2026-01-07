@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validasi</title>
+</head>
+<body>
+
+    <form id="myForm">
+        <label for="name">Nama : </label>
+        <input type="text" id="name" placeholder="Masukan Nama">
+        <br>
+
+        <label for="email">Email : </label>
+        <input type="email" id="email" placeholder="Masukan Email">
+        <br> 
+
+        <label for="Jam">Jam Keberangkatan : </label>
+        <input type="time" id="Jam">
+        <br>
+
+        <label for="tujuan">Tujuan : </label>
+        <input type="text" id="tujuan" placeholder="Masukan tujuan">
+        <br>
+
+        <label for="tiket">Tiket : </label>
+        <input type="number" id="tiket" placeholder="Masukan jumlah tiket">
+        <br><br>
+
+        <input type="button" value="Submit" onclick="formValidation()">
+    </form>
+
+    <div>
+        <h1 id="hasil"></h1>
+        <p id="hasilName"></p>
+        <p id="hasilEmail"></p>
+        <p id="hasilJam"></p>
+        <p id="hasilTujuan"></p>
+        <p id="hasilTiket"></p>
+    </div>
+
+    <script>
+        function formValidation() {
+            let name = document.getElementById("name").value.trim().toLowerCase();
+            let email = document.getElementById("email").value.trim();
+            let Jam = document.getElementById("Jam").value;
+            let tujuan = document.getElementById("tujuan").value.trim().toLowerCase();
+            let tiket = document.getElementById("tiket").value;
+
+            
+            if (name === "" || email === "" || Jam === "" || tujuan === "" || tiket === "") {
+                alert("Semua data harus diisi!");
+                return false;
+            }
+
+           
+            const dataBenar = {
+                name: "sandi",
+                email: "sanblue0809@gmail.com",
+                jam: "08:00",
+                tujuan: "jepang",
+                tiket: "1"
+            };
+
+            
+            if (
+                name !== dataBenar.name ||
+                email !== dataBenar.email ||
+                Jam !== dataBenar.jam ||
+                tujuan !== dataBenar.tujuan ||
+                tiket !== dataBenar.tiket
+            ) {
+                document.getElementById("hasil").innerText = "❌ Data tidak ditemukan!";
+                document.getElementById("hasilName").innerText = "";
+                document.getElementById("hasilEmail").innerText = "";
+                document.getElementById("hasilJam").innerText = "";
+                document.getElementById("hasilTujuan").innerText = "";
+                document.getElementById("hasilTiket").innerText = "";
+                return false;
+            }
+
+            // Jika data cocok → tampilkan hasil
+            document.getElementById("hasil").innerText = "✔ Data ditemukan!";
+            document.getElementById("hasilName").innerText = "Nama: " + name;
+            document.getElementById("hasilEmail").innerText = "Email: " + email;
+            document.getElementById("hasilJam").innerText = "Jam Keberangkatan: " + Jam;
+            document.getElementById("hasilTujuan").innerText = "Tujuan: " + tujuan;
+            document.getElementById("hasilTiket").innerText = "Jumlah Tiket: " + tiket;
+
+            return true;
+        }
+    </script>
+
+</body>
+</html>
